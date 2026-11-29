@@ -123,6 +123,7 @@ LIBRARY_PATHS := -L$(SDK_PATH)/zigbee/lib/tc32 -L$(SDK_PATH)/platform/lib
 # Source files
 TELINK_SOURCES := \
 	main.c \
+	flash_unprotect.c \
 	ota_reformating/ensure_ota_scheme.c \
 	ota_reformating/ram_code_flash.c \
 	hal/system.c \

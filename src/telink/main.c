@@ -1,3 +1,4 @@
+#include "flash_unprotect.h"
 #include "ota_reformating/ensure_ota_scheme.h"
 #include "stdint.h"
 
@@ -36,6 +37,10 @@ _attribute_ram_code_sec_ int main(void) {
     }
 
     startup_state_e state = drv_platform_init();
+    if (state != SYSTEM_DEEP_RETENTION) {
+        // Must run before ensure_correct_ota_scheme and any NV access.
+        flash_unprotect_if_locked();
+    }
     // Ensure we are not in small-OTA mode.
     ensure_correct_ota_scheme();
 

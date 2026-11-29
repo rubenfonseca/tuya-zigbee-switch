@@ -35,7 +35,23 @@ hal_nvm_status_t hal_nvm_read(uint8_t item_id, uint16_t size, uint8_t *data) {
         return HAL_NVM_ERROR;
     }
 
-    nv_sts_t status = nv_flashReadNew(1, NV_MODULE_APP, item_id, size, data);
+    // The SDK accepts any stored item whose size is a multiple of `size` and
+    // then copies the full stored size into `data`. Items left in
+    // NV_MODULE_APP by stock firmware (kept across an OTA conversion) reuse
+    // our item ids with other sizes, which would overflow `data`.
+    uint16_t stored_size = 0;
+    nv_sts_t status      =
+        nv_flashSingleItemSizeGet(NV_MODULE_APP, item_id, &stored_size);
+    if (status != NV_SUCC) {
+        return telink_to_hal_status(status);
+    }
+    if (stored_size != size) {
+        printf("NV item %d has size %d, expected %d\r\n", item_id, stored_size,
+               size);
+        return HAL_NVM_NOT_FOUND;
+    }
+
+    status = nv_flashReadNew(1, NV_MODULE_APP, item_id, size, data);
     return telink_to_hal_status(status);
 }
 
