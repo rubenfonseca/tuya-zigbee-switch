@@ -3456,12 +3456,12 @@ REMOTE_HOBEIAN_BUTTON_TS0001:
   alt_config_str: null
   old_manufacturer_names: null
   old_zb_models: null
-  stock_manufacturer_id: 4417
-  stock_image_type: 54179
+  stock_manufacturer_id: 4742
+  stock_image_type: 515
   firmware_image_type: 47002
   build: yes
   status: in_progress
-  info: 1MB variant working, 512KB not
+  info: 512KB needs flash unprotect fix; stock OTA identity is 4742/515 (Telink header), not Tuya 4417/54179
   threads: https://github.com/romasku/tuya-zigbee-switch/issues/399
   store: null
 REMOTE_IHSENO_BUTTON_TS0041:
