@@ -1,0 +1,30 @@
+[
+  {
+    "fileName": "tlc_switch-1.1.3-a0eff27e.zigbee",
+    "fileVersion": 285421570,
+    "fileSize": 151810,
+    "url": "https://github.com/rubenfonseca/tuya-zigbee-switch/raw/9282bc0c1d22475c0bfe06c02d79279b21a5e578/bin/end_device/REMOTE_HOBEIAN_BUTTON_TS0001_END_DEVICE/tlc_switch-1.1.3-a0eff27e.zigbee",
+    "imageType": 47002,
+    "manufacturerCode": 4417,
+    "sha512": "d6513cb142a91f256d15dee9d6eed57d81cb7209270b7ee39b85dc127c4ed935f64619c4ee0c3c751658c8892283ca60f1dd59bcddb594255bad6eee96603ac5",
+    "otaHeaderString": "Telink OTA Image\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+    "manufacturerName": [
+      "HOBEIAN",
+      "ZG-101ZL"
+    ]
+  },
+  {
+    "fileName": "tlc_switch-1.1.3-a0eff27e-from_tuya.zigbee",
+    "fileVersion": 4294967295,
+    "fileSize": 151810,
+    "url": "https://github.com/rubenfonseca/tuya-zigbee-switch/raw/9282bc0c1d22475c0bfe06c02d79279b21a5e578/bin/end_device/REMOTE_HOBEIAN_BUTTON_TS0001_END_DEVICE/tlc_switch-1.1.3-a0eff27e-from_tuya.zigbee",
+    "imageType": 515,
+    "manufacturerCode": 4742,
+    "sha512": "ce94fc92b03c3b69f02482008790bc8acf404d67d97db945624b390e8108349498759a9c9f9ca5c5cc4b792cfa35291fa9fe14a33377ae3e044bb7d2b07adcb7",
+    "otaHeaderString": "Telink OTA Image\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+    "manufacturerName": [
+      "HOBEIAN",
+      "ZG-101ZL"
+    ]
+  }
+]
