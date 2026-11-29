@@ -748,34 +748,6 @@
   {
     "fileName": "tlc_switch-1.1.3-ec9e92b1.zigbee",
     "fileVersion": 285421568,
-    "fileSize": 151602,
-    "url": "https://github.com/romasku/tuya-zigbee-switch/raw/c48d237b06bf27cf5450f095ca8bff35b96c1fc8/bin/end_device/REMOTE_HOBEIAN_BUTTON_TS0001_END_DEVICE/tlc_switch-1.1.3-ec9e92b1.zigbee",
-    "imageType": 47002,
-    "manufacturerCode": 4417,
-    "sha512": "a8818c2781d766428bd823c3831e3c7fa7e99b6391be5f04a05224544a5f183f99097132c71999d2cd1207b5c990f540f431c75699c65e4e8719621455cfde2c",
-    "otaHeaderString": "Telink OTA Image\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
-    "manufacturerName": [
-      "HOBEIAN",
-      "ZG-101ZL"
-    ]
-  },
-  {
-    "fileName": "tlc_switch-1.1.3-ec9e92b1-from_tuya.zigbee",
-    "fileVersion": 4294967295,
-    "fileSize": 151602,
-    "url": "https://github.com/romasku/tuya-zigbee-switch/raw/c48d237b06bf27cf5450f095ca8bff35b96c1fc8/bin/end_device/REMOTE_HOBEIAN_BUTTON_TS0001_END_DEVICE/tlc_switch-1.1.3-ec9e92b1-from_tuya.zigbee",
-    "imageType": 54179,
-    "manufacturerCode": 4417,
-    "sha512": "25c09db7b5278eb1a168d1d8531787df587e380e711f645699d378a96aa6bf8c3bf45c7f2cf82ae19db52a357a103a1bac75d5a4634b170ac417d64845d65e8b",
-    "otaHeaderString": "Telink OTA Image\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
-    "manufacturerName": [
-      "HOBEIAN",
-      "ZG-101ZL"
-    ]
-  },
-  {
-    "fileName": "tlc_switch-1.1.3-ec9e92b1.zigbee",
-    "fileVersion": 285421568,
     "fileSize": 151618,
     "url": "https://github.com/romasku/tuya-zigbee-switch/raw/c48d237b06bf27cf5450f095ca8bff35b96c1fc8/bin/end_device/REMOTE_HOBEIAN_TS0044_END_DEVICE/tlc_switch-1.1.3-ec9e92b1.zigbee",
     "imageType": 43628,
@@ -2071,6 +2043,34 @@
     "manufacturerName": [
       "_TZ3000_rbl8c85w",
       "rbl8c85w"
+    ]
+  },
+  {
+    "fileName": "tlc_switch-1.1.3-a0eff27e.zigbee",
+    "fileVersion": 285421570,
+    "fileSize": 151810,
+    "url": "https://github.com/romasku/tuya-zigbee-switch/raw/refs/heads/main/bin/end_device/REMOTE_HOBEIAN_BUTTON_TS0001_END_DEVICE/tlc_switch-1.1.3-a0eff27e.zigbee",
+    "imageType": 47002,
+    "manufacturerCode": 4417,
+    "sha512": "d6513cb142a91f256d15dee9d6eed57d81cb7209270b7ee39b85dc127c4ed935f64619c4ee0c3c751658c8892283ca60f1dd59bcddb594255bad6eee96603ac5",
+    "otaHeaderString": "Telink OTA Image\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+    "manufacturerName": [
+      "HOBEIAN",
+      "ZG-101ZL"
+    ]
+  },
+  {
+    "fileName": "tlc_switch-1.1.3-a0eff27e-from_tuya.zigbee",
+    "fileVersion": 4294967295,
+    "fileSize": 151810,
+    "url": "https://github.com/romasku/tuya-zigbee-switch/raw/refs/heads/main/bin/end_device/REMOTE_HOBEIAN_BUTTON_TS0001_END_DEVICE/tlc_switch-1.1.3-a0eff27e-from_tuya.zigbee",
+    "imageType": 515,
+    "manufacturerCode": 4742,
+    "sha512": "ce94fc92b03c3b69f02482008790bc8acf404d67d97db945624b390e8108349498759a9c9f9ca5c5cc4b792cfa35291fa9fe14a33377ae3e044bb7d2b07adcb7",
+    "otaHeaderString": "Telink OTA Image\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+    "manufacturerName": [
+      "HOBEIAN",
+      "ZG-101ZL"
     ]
   }
 ]
