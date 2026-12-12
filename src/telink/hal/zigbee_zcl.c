@@ -159,6 +159,7 @@ static void zcl_incoming_message_callback(zclIncoming_t *pInHdlrMsg) {
 }
 
 static void af_rx_callback(void *arg) {
+    telink_zigbee_hal_on_data_received();
     if (zcl_activity_callback != NULL) {
         zcl_activity_callback();
     }
@@ -228,7 +229,8 @@ void telink_zigbee_hal_zcl_init(hal_zigbee_endpoint *endpoints,
             cluster_info_ptr++;
         }
         af_endpointRegister(endpoint->endpoint, endpoint_desc_ptr,
-                            af_rx_callback, NULL);
+                            af_rx_callback,
+                            telink_zigbee_hal_on_aps_data_confirm);
         u8 cluster_count = cluster_info_ptr - endpoint_first_cluster_ptr;
         zcl_register(endpoint->endpoint, cluster_count, endpoint_first_cluster_ptr);
 
@@ -248,6 +250,7 @@ hal_zigbee_status_t hal_zigbee_send_cmd_to_bindings(const hal_zigbee_cmd *cmd) {
 
     dstEpInfo.profileId   = HA_PROFILE_ID;
     dstEpInfo.dstAddrMode = APS_DSTADDR_EP_NOTPRESETNT;
+    telink_zigbee_hal_request_aps_ack(&dstEpInfo);
     zcl_sendCmd(cmd->endpoint, &dstEpInfo, cmd->cluster_id, cmd->command_id,
                 cmd->cluster_specific,
                 cmd->direction == HAL_ZIGBEE_DIR_CLIENT_TO_SERVER
@@ -269,6 +272,7 @@ hal_zigbee_send_report_attr(uint8_t endpoint, uint16_t cluster_id,
 
         dstEpInfo.profileId   = HA_PROFILE_ID;
         dstEpInfo.dstAddrMode = APS_DSTADDR_EP_NOTPRESETNT;
+        telink_zigbee_hal_request_aps_ack(&dstEpInfo);
 
         zclAttrInfo_t *pAttrEntry;
         pAttrEntry = zcl_findAttribute(endpoint, cluster_id, attr_id);
@@ -277,6 +281,27 @@ hal_zigbee_send_report_attr(uint8_t endpoint, uint16_t cluster_id,
                           pAttrEntry->data);
     }
     return HAL_ZIGBEE_OK;
+}
+
+void telink_zigbee_hal_request_aps_ack(epInfo_t *dstEpInfo) {
+#ifdef ZB_ED_ROLE
+    // Lets the device notice when the coordinator stops hearing it; see the
+    // link recovery notes in zigbee_network.c.
+    dstEpInfo->txOptions |= APS_TX_OPT_ACK_TX;
+#endif
+}
+
+// The SDK's attribute reporting engine (zcl_reporting.c) is compiled with
+// zcl_reportAttrs renamed to this function (see sdk.mk), so periodic and
+// on-change reports also ask for an APS ACK.
+status_t telink_zigbee_hal_report_attrs_with_ack(u8 srcEp, epInfo_t *pDstEpInfo,
+                                                 u8 disableDefaultRsp,
+                                                 u8 direction, u8 seqNo,
+                                                 u16 manuCode, u16 clusterId,
+                                                 zclReportCmd_t *pReportAttrs) {
+    telink_zigbee_hal_request_aps_ack(pDstEpInfo);
+    return zcl_reportAttrs(srcEp, pDstEpInfo, disableDefaultRsp, direction,
+                           seqNo, manuCode, clusterId, pReportAttrs);
 }
 
 void hal_zigbee_register_on_attribute_change_callback(
